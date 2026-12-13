@@ -1,6 +1,7 @@
 import { createSignal } from 'solid-js'
 import { copy } from './i18n/copy'
 import { profile } from './data/profile'
+import { freelanceHref } from './data/freelance'
 import { useLanguage } from './lib/language'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -29,7 +30,7 @@ export default function App(props) {
       </main>
       <footer class="site-footer wrap">
         <a class="footer-name" href="#hero" aria-label={`${profile.name} — ${t().top}`}>{profile.name}</a>
-        <p>{t().footer}</p><a href={profile.github} rel="noreferrer">GitHub</a>
+        <p>{t().footer}</p><a href={freelanceHref}>{t().freelanceLink}</a><a href={profile.github} rel="noreferrer">GitHub</a>
       </footer>
     </>
   )
