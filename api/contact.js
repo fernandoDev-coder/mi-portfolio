@@ -39,6 +39,7 @@ export default async function handler(req, res) {
   try {
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(10000),
       headers: {
         Authorization: `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json',
@@ -52,22 +53,17 @@ export default async function handler(req, res) {
       }),
     });
 
-    const resendPayload = await resendResponse.json().catch(() => ({}));
-
     if (!resendResponse.ok) {
-      const errorMessage =
-        resendPayload?.message || resendPayload?.error || 'Resend no ha aceptado la solicitud.';
-      throw new Error(errorMessage);
+      throw new Error('Mail provider rejected the request.');
     }
 
     return res.status(200).json({
       ok: true,
       message: 'Mensaje enviado correctamente. Respondere lo antes posible.',
     });
-  } catch (error) {
+  } catch {
     return res.status(502).json({
       error: 'No se pudo entregar el mensaje en este momento. Vuelve a intentarlo mas tarde.',
-      detail: error.message,
     });
   }
 }

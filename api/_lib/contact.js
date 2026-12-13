@@ -38,6 +38,9 @@ export function isRateLimited(ip) {
 }
 
 export function validatePayload(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { errors: ['Solicitud no valida.'], sanitized: {} };
+  }
   const errors = [];
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
@@ -50,7 +53,7 @@ export function validatePayload(body) {
   if (!name) errors.push('El nombre es obligatorio.');
   if (!email) {
     errors.push('El email es obligatorio.');
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  } else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.push('El email no tiene un formato valido.');
   }
 
