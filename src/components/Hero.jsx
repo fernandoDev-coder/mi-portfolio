@@ -7,7 +7,7 @@ export default function Hero(props) {
         <p class="hero-role" lang="en">Software Developer <span>SAP & Enterprise Systems<br />Backend & Automation</span></p>
         <h1>Fernando<br />Lara Millán<span class="name-dot" aria-hidden="true">.</span></h1>
         <p class="hero-statement"><For each={props.t.heroLines}>{(line) => <span>{line}</span>}</For></p>
-        <a class="button primary" href="#projects">{props.t.heroCta}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6" /></svg></a>
+        <div class="hero-actions"><a class="button primary" href="#projects">{props.t.heroCta}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6" /></svg></a><a class="button secondary" href="#contact">{props.t.contactCta}</a></div>
       </div>
       <figure class="portrait">
         <div class="portrait-image"><img src={profile.image} width="577" height="433" alt={profile.name} fetchpriority="high" /></div>

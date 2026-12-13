@@ -56,7 +56,7 @@ export default function Contact(props) {
     finally { clearTimeout(timeout) }
   }
   return <section class="contact section wrap" id="contact" tabindex="-1">
-    <div class="contact-intro"><h2>{props.t.contact}</h2><p>{props.t.contactIntro}</p><div class="direct-contact"><p>{props.t.email}</p><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.github} rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><p class="contact-location">{props.t.location}</p></div>
+    <div class="contact-intro"><h2>{props.t.contact}</h2><p>{props.t.contactIntro}</p><p class="contact-guide">{props.t.contactGuide}</p><div class="direct-contact"><p>{props.t.email}</p><a href={`mailto:${profile.email}`}>{profile.email}</a><p class="form-hint">{props.t.emailHint}</p><a href={profile.github} rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><p class="contact-location">{props.t.location}</p></div>
     <form ref={form} class="contact-form" onSubmit={submit} method="post" action={contactApiUrl} noValidate aria-labelledby="form-title" aria-busy={state() === 'sending'}>
       <h3 id="form-title">{props.t.formTitle}</h3><p class="form-hint">{props.t.required}</p>
       <Show when={localPreview()}><p class="form-hint">{props.t.localPreview}</p></Show>
