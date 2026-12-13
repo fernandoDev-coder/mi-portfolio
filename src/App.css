@@ -24,6 +24,12 @@
 .button span { font-size: 1.25rem; line-height: 1; }
 .primary { color: var(--ink); background: var(--accent); }
 .primary:hover { background: #c5d8ff; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.secondary { border-color: var(--line); color: var(--text); }
+.secondary:hover { background: var(--surface); border-color: var(--accent); }
+.services-intro .freelance-note { font-size: .9rem; margin-top: 28px; max-width: 46ch; scroll-margin-top: 7rem; }
+.freelance-note a { font-weight: 600; }
+.contact-intro .contact-guide { font-size: .95rem; color: var(--muted); }
 .dark { background: var(--ink); color: var(--text); }
 .dark:hover { background: #33415a; }
 .portrait { align-self: center; padding-top: 25px; }
